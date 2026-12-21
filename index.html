@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Website Builder — Live Demo</title>
+<meta name="description" content="Describe your business and watch a five-page website draft appear. Interactive demo of the self-hosted PHP + MySQL AI Website Builder.">
+<style>
+:root{--brand:#0f6fde;--brand-dark:#0b56ab;--accent:#0ea5a5;--bg:#fff;--surface:#f4f7fb;--text:#16233a;--muted:#5b6b82;--border:#d7e3f0;--radius:14px;--shadow:0 1px 3px rgba(22,35,58,.08),0 10px 30px rgba(22,35,58,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem}.logo span{color:var(--brand)}
+.nav a{color:var(--text);text-decoration:none;margin-left:20px;font-weight:600;font-size:.95rem}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-dark)}
+.btn-light{background:#fff;border-color:var(--border);color:var(--text)}
+.hero{background:linear-gradient(135deg,#0b56ab,#0f6fde 55%,#0ea5a5);color:#fff;padding:72px 0 64px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;max-width:820px;margin:0 auto 16px}
+.hero p{font-size:1.15rem;opacity:.94;max-width:720px;margin:0 auto 28px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:18px}
+section{padding:56px 0}section.alt{background:var(--surface)}
+h2{font-size:1.7rem;margin-bottom:10px}.sub{color:var(--muted);margin-bottom:28px;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:8px}.card p{color:var(--muted)}
+.demo-grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.demo-grid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:9px;font-size:1rem;font-family:inherit}
+.swatches{display:flex;gap:10px;margin-top:6px}
+.swatch{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.swatch.active{border-color:var(--text)}
+.devices{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.devices button{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:#fff;font-weight:700;cursor:pointer}
+.devices button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.browser{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:0 auto;transition:max-width .3s;background:#fff}
+.browser-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:9px 14px;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.dot{width:11px;height:11px;border-radius:50%}
+#preview{--p-brand:#0f6fde;--p-accent:#0ea5a5}
+.p-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.p-logo{font-weight:800}.p-links{color:var(--muted);font-size:.9rem}
+.p-hero{background:linear-gradient(135deg,var(--p-brand),var(--p-accent));color:#fff;padding:44px 22px;text-align:center}
+.p-hero h3{font-size:1.7rem;margin-bottom:10px;line-height:1.2}
+.p-hero p{opacity:.94;max-width:560px;margin:0 auto 18px}
+.p-btn{display:inline-block;background:#fff;color:var(--text);padding:10px 20px;border-radius:9px;font-weight:700}
+.p-sec{padding:30px 22px}.p-sec h4{margin-bottom:14px;font-size:1.2rem}
+.p-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.p-card{border:1px solid var(--border);border-radius:10px;padding:16px}.p-card p{color:var(--muted);font-size:.92rem}
+.p-cta{background:var(--surface);text-align:center;padding:30px 22px}
+.price{font-size:2rem;font-weight:800}.price small{font-size:.95rem;color:var(--muted);font-weight:600}
+.card ul{list-style:none;margin-top:12px}.card li{padding:5px 0;color:var(--muted)}.card li::before{content:"✓ ";color:var(--accent);font-weight:800}
+footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);text-align:center}
+.note{background:#fff8e6;border:1px solid #f0d48a;border-radius:var(--radius);padding:16px 20px;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">AI <span>Website Builder</span></div>
+  <nav><a href="#demo">Live Demo</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="https://github.com/shubhamgautambagde/ai-website-builder">GitHub</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="badge">Interactive Demo</div>
+  <h1>Your business website, built from a short description</h1>
+  <p>Describe what you do, edit the structured sections visually, preview on phone, tablet and desktop, then publish or export static HTML. No coding required.</p>
+  <a class="btn btn-light" href="#demo">Try the demo below</a>
+</div></div>
+
+<section id="demo"><div class="wrap">
+  <h2>Try it: brief to website draft</h2>
+  <p class="sub">Type a business name, pick an industry and a color theme — the draft updates instantly, just like the real builder's outline generator.</p>
+  <div class="demo-grid">
+    <div class="panel">
+      <label for="biz">Business name</label>
+      <input id="biz" value="Sharma Dental Care" maxlength="60">
+      <label for="ind">Industry</label>
+      <select id="ind">
+        <option value="dental">Dental Clinic</option>
+        <option value="cafe">Café / Restaurant</option>
+        <option value="salon">Salon &amp; Spa</option>
+        <option value="gym">Gym / Fitness</option>
+        <option value="interior">Interior Design</option>
+        <option value="coaching">Coaching Classes</option>
+      </select>
+      <label>Theme palette</label>
+      <div class="swatches" id="swatches">
+        <div class="swatch active" data-brand="#0f6fde" data-accent="#0ea5a5" style="background:linear-gradient(135deg,#0f6fde,#0ea5a5)" title="Ocean"></div>
+        <div class="swatch" data-brand="#e85d3d" data-accent="#f2a03d" style="background:linear-gradient(135deg,#e85d3d,#f2a03d)" title="Sunset"></div>
+        <div class="swatch" data-brand="#1f7a4d" data-accent="#7fb069" style="background:linear-gradient(135deg,#1f7a4d,#7fb069)" title="Forest"></div>
+        <div class="swatch" data-brand="#333a45" data-accent="#8a94a6" style="background:linear-gradient(135deg,#333a45,#8a94a6)" title="Mono"></div>
+      </div>
+      <label>Preview size</label>
+      <div class="devices" id="devices">
+        <button data-w="375">Phone</button>
+        <button data-w="768">Tablet</button>
+        <button data-w="100%" class="active">Desktop</button>
+      </div>
+      <p style="color:var(--muted);font-size:.92rem">In the full system you also get a visual section editor, page &amp; navigation manager, revision history, custom domains and static HTML export.</p>
+    </div>
+    <div class="browser" id="browser">
+      <div class="browser-bar"><span class="dot" style="background:#f26d6d"></span><span class="dot" style="background:#f5c04e"></span><span class="dot" style="background:#4ecb71"></span><span id="url">yourbusiness.example.com</span></div>
+      <div id="preview">
+        <div class="p-nav"><div class="p-logo" id="p-logo">Sharma Dental Care</div><div class="p-links">Home&nbsp;&nbsp;Services&nbsp;&nbsp;About&nbsp;&nbsp;Gallery&nbsp;&nbsp;Contact</div></div>
+        <div class="p-hero"><h3 id="p-head"></h3><p id="p-sub"></p><span class="p-btn" id="p-cta"></span></div>
+        <div class="p-sec"><h4>Our Services</h4><div class="p-cards" id="p-services"></div></div>
+        <div class="p-cta"><h4 id="p-cta2"></h4><p style="color:var(--muted);margin:8px 0 14px">Call or message us today — we usually reply within a few hours.</p><span class="p-btn" style="background:var(--p-brand);color:#fff">Contact Us</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><strong>Note:</strong> This page is a front-end demo. The complete system — accounts, editor, admin panel, database — runs on PHP + MySQL hosting. Full source code is on <a href="https://github.com/shubhamgautambagde/ai-website-builder">GitHub</a>.</div>
+</div></section>
+
+<section class="alt" id="features"><div class="wrap">
+  <h2>What you get</h2>
+  <p class="sub">Everything a small business needs to go live, in one self-hosted system.</p>
+  <div class="cards">
+    <article class="card"><h3>Brief to draft</h3><p>Answer a short business brief and receive a five-page structured draft with hero, services, gallery, testimonials and contact sections.</p></article>
+    <article class="card"><h3>Visual section editor</h3><p>Edit text and services, reorder sections, undo changes, and keep a full revision history for every draft.</p></article>
+    <article class="card"><h3>Themes &amp; palettes</h3><p>Reusable responsive palettes with per-site overrides — no code touching required.</p></article>
+    <article class="card"><h3>Breakpoint preview</h3><p>Check the draft at phone, tablet and desktop widths before anyone else sees it.</p></article>
+    <article class="card"><h3>Publish or export</h3><p>Publish under your account or export a clean static HTML bundle for any compatible host.</p></article>
+    <article class="card"><h3>Verified custom domains</h3><p>DNS TXT or verification-file ownership check before a domain can go active.</p></article>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Simple, transparent plans</h2>
+  <p class="sub">Start free; upgrade only when you need more sites, domains or AI credits.</p>
+  <div class="cards">
+    <article class="card"><h3>Free</h3><div class="price">$0<small> / month</small></div><ul><li>1 site, 5 pages</li><li>3 AI credits monthly</li><li>Community support</li></ul></article>
+    <article class="card"><h3>Pro</h3><div class="price">$12<small> / month</small></div><ul><li>5 sites, 25 pages each</li><li>3 custom domains</li><li>100 AI credits monthly</li><li>Static HTML export</li><li>Revision history</li></ul></article>
+    <article class="card"><h3>Business</h3><div class="price">$29<small> / month</small></div><ul><li>25 sites, 100 pages each</li><li>10 custom domains</li><li>500 AI credits monthly</li><li>Priority support</li></ul></article>
+  </div>
+</div></section>
+
+<footer><div class="wrap">AI Website Builder — self-hosted PHP + MySQL · Demo page · <a href="https://github.com/shubhamgautambagde/ai-website-builder">Source on GitHub</a></div></footer>
+
+<script>
+const DATA={
+ dental:{head:"A healthier smile starts here",sub:"Gentle, modern dental care for the whole family — painless treatments, honest pricing and appointments that respect your time.",cta:"Book an Appointment",services:[["Teeth Cleaning","Professional scaling and polishing for a fresh, bright smile."],["Root Canal","Single-visit, painless root canal treatment by specialists."],["Braces & Aligners","Straighten your smile with braces or clear aligners."],["Dental Implants","Permanent, natural-looking replacement for missing teeth."]]},
+ cafe:{head:"Fresh flavors, brewed with love",sub:"A cozy neighborhood café serving handcrafted coffee, fresh bakes and all-day breakfast made from local ingredients.",cta:"See the Menu",services:[["Specialty Coffee","Single-origin beans, roasted fresh every week."],["Fresh Bakes","Croissants, cakes and breads from our own oven."],["All-Day Breakfast","Eggs, pancakes and healthy bowls, served till late."],["Private Events","Book the café for birthdays and small gatherings."]]},
+ salon:{head:"Look good. Feel unstoppable.",sub:"Expert hair, skin and beauty services in a calm, premium space — walk in tired, walk out glowing.",cta:"Book Your Slot",services:[["Haircut & Styling","Trendy cuts and styling by senior stylists."],["Hair Color","Global color, balayage and highlights with care."],["Facial & Cleanup","Glow facials for every skin type."],["Bridal Packages","Complete bridal makeup and pre-bridal rituals."]]},
+ gym:{head:"Stronger every single day",sub:"Modern equipment, certified trainers and plans built around your goal — fat loss, muscle gain or overall fitness.",cta:"Start Free Trial",services:[["Strength Training","Free weights and machines for every level."],["Personal Training","One-on-one coaching and custom diet plans."],["Yoga & Mobility","Daily batches for flexibility and recovery."],["CrossFit Zone","High-intensity functional training area."]]},
+ interior:{head:"Spaces that feel like you",sub:"End-to-end home and office interiors — design, materials and execution handled by one accountable team.",cta:"Get Free Consultation",services:[["Modular Kitchen","Smart storage, premium finishes, 10-year warranty."],["Living & Bedroom","Custom furniture and lighting design."],["False Ceiling","Gypsum and POP designs with cove lighting."],["Turnkey Projects","Design to handover, on time and on budget."]]},
+ coaching:{head:"Crack your exams with confidence",sub:"Small batches, experienced faculty and weekly tests — personal attention for every student, every subject.",cta:"Book Free Demo Class",services:[["Class 9–10","Maths, Science and English foundation batches."],["Class 11–12","Physics, Chemistry, Maths and Biology."],["JEE / NEET","Two-year and dropper programs with test series."],["Spoken English","Practical speaking practice in small groups."]]}
+};
+const biz=document.getElementById('biz'),ind=document.getElementById('ind');
+function render(){
+ const name=biz.value.trim()||'Your Business',d=DATA[ind.value];
+ document.getElementById('p-logo').textContent=name;
+ document.getElementById('url').textContent=name.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.example.com';
+ document.getElementById('p-head').textContent=d.head;
+ document.getElementById('p-sub').textContent=d.sub;
+ document.getElementById('p-cta').textContent=d.cta;
+ document.getElementById('p-cta2').textContent='Ready to visit '+name+'?';
+ document.getElementById('p-services').innerHTML=d.services.map(s=>'<div class="p-card"><strong>'+s[0]+'</strong><p>'+s[1]+'</p></div>').join('');
+}
+biz.addEventListener('input',render);ind.addEventListener('change',render);render();
+document.getElementById('swatches').addEventListener('click',e=>{
+ const s=e.target.closest('.swatch');if(!s)return;
+ document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');
+ const p=document.getElementById('preview');p.style.setProperty('--p-brand',s.dataset.brand);p.style.setProperty('--p-accent',s.dataset.accent);
+});
+document.getElementById('devices').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#devices button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.getElementById('browser').style.maxWidth=b.dataset.w==='100%'?'100%':b.dataset.w+'px';
+});
+</script>
+</body>
+</html>
